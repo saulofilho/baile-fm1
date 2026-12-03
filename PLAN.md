@@ -50,9 +50,9 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | --- | --- | --- | --- |
 | S1 | GRAVE+ com harmônicos para alto-falante pequeno, sem estalo | 120–500 Hz sobe sem subir o pico do master | pronto, aprovado de ouvido; falta o FM-1 |
 | S2 | DUCK: o bumbo abaixa o baixo, por faixa | salvo no projeto, 0.3 compatível | pronto, aprovado de ouvido; falta o FM-1 |
-| S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pronto; falta ouvir e o FM-1 |
+| S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pronto, aprovado de ouvido; falta o FM-1 |
 | W1 | Emulador e importador no desenho novo | iguais ao hub no desktop e no celular, PT e EN | pronto; vai ao ar com o merge |
-| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | a fazer |
+| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | candidato gerado (2026-12-03), esperando o FM-1 |
 
 Medidas e preço do S1: nas 4 demos +1,0 a +1,5 dB em 120–500 Hz com pico igual; no 808 sozinho +5 a +19 dB em
 200–1000 Hz, **pico +1,0 dB** (9872 de 32767) e **fundamental ~2 dB menor**; +18% do motor no computador enquanto
@@ -306,6 +306,9 @@ O que era opcional (vocais por formantes, modo LIVE) virou S8 e S7 no Roteiro.
 - **2026-12-03:** o BAILE está listado no FM-1 Firmware Hub desde 2026-11-24 (0.3, pacote `fd0c26fc…`); o selo
   entrou no README (commit do autor). S3 (grave em mono) pronto, sem teste no FM-1. Os relatos H1 a H3 continuam
   sem registro em `docs/TEST-RESULTS.md`.
+- **2026-12-03, candidato 0.4:** do commit `f59f026`, compilado duas vezes de uma cópia limpa com os mesmos bytes
+  (SHA-256 `de29cf1d…2f28f`, `FM-1_808130`, imagem 519048 B de 581564). Fica em `source/build/baile-0.4.fwsc`, fora de
+  `install/` até o teste no FM-1. MONO aprovado de ouvido pelo autor.
 
 ## Mood
 

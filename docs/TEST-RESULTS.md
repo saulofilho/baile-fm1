@@ -1,4 +1,4 @@
-# BAILE — testes num FM-1 de verdade (0.1, 0.2, 0.3)
+# BAILE — testes num FM-1 de verdade (0.1, 0.2, 0.3, 0.4)
 
 O que foi feito num M-VAVE FM-1 real, e o que ainda falta. O que não está marcado aqui não foi testado no aparelho
 (só no simulador e nos testes automáticos de `source/tests/`).
@@ -10,6 +10,22 @@ O que foi feito num M-VAVE FM-1 real, e o que ainda falta. O que não está marc
 | 2026-11-18 | `FM-1_966` (outro firmware da comunidade, na porta "Felucca") | `install/fm1_install.py install/baile-0.1.fwsc` (macOS, Python 3.13 na `.venv` do projeto, mido + python-rtmidi) | Pacote conferido (18 leituras), modo de atualização, gravação 0–100% (uns 25 minutos), reinício: **"done: the FM-1 runs FM-1_971"**. Depois, `fm1_install.py --info`: `FM-1_971 [running]` |
 | 2026-11-21 | `FM-1_971` (BAILE 0.1) | o mesmo, com `install/baile-0.2.fwsc` | Conferido (18 leituras), gravação 0–100%, reinício: **"done: the FM-1 runs FM-1_971"**; `--info`: `FM-1_971 [running]`. Uma atualização de BAILE para BAILE |
 | 2026-11-21 | `FM-1_971` (BAILE 0.2) | o mesmo, com `baile-0.3.fwsc` (SHA-256 `fd0c26fc…eb966`) | Conferido (18 leituras), gravação 0–100% em cerca de 1 minuto, reinício: **"done: the FM-1 runs FM-1_808130"**; depois, lido por USB: `FM-1_808130 [running]`, versão `0.3` |
+
+## No aparelho (BAILE 0.4, candidato)
+
+Pacote `source/build/baile-0.4.fwsc`, SHA-256 `de29cf1d2b405d3d5082ae796abd56a5d3e5a37c4a6d327b17f1a96e1712f28f`.
+Nada aqui foi testado no aparelho ainda.
+
+| Roteiro | Resultado |
+| --- | --- |
+| Instalada por cima da 0.3: termina com "done: the FM-1 runs FM-1_808130" | a confirmar |
+| O boot mostra V0.4 | a confirmar |
+| As músicas da 0.3 continuam lá | a confirmar |
+| GRAVE+ (FX, banco PAREDAO) num alto-falante pequeno: o 808 aparece; sem estalo ao apertar e soltar | a confirmar |
+| DUCK 10 na faixa do baixo (FX, KNOB 4): o baixo recua quando o bumbo bate | a confirmar |
+| MONO 120 no master (ENV duas vezes, master, PRESETS): o número aparece e o som segue normal | a confirmar |
+| CPU e MAX em OPÇÕES com a demo tocando e o GRAVE+ segurado (anotar os números) | a confirmar |
+| A demo toca inteira sem travar | a confirmar |
 
 ## No aparelho (BAILE 0.3)
 
