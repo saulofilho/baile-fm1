@@ -1,5 +1,7 @@
 # BAILE: a Brazilian funk tracker for the M-VAVE FM-1
 
+[![Available on the FM-1 Firmware Hub](https://img.shields.io/badge/FM--1%20Firmware%20Hub-available-2ea44f)](https://thefirmwarehub.com/firmware/baile/)
+
 [Português](README.md) · **English**
 
 <p align="center">

@@ -1,5 +1,7 @@
 # BAILE: tracker de funk brasileiro para o M-VAVE FM-1
 
+[![Disponível no FM-1 Firmware Hub](https://img.shields.io/badge/FM--1%20Firmware%20Hub-dispon%C3%ADvel-2ea44f)](https://thefirmwarehub.com/firmware/baile/)
+
 **Português** · [English](README.en.md)
 
 <p align="center">
