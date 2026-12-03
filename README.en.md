@@ -96,7 +96,7 @@ Screens of the 0.4 firmware, taken in the simulator with the BAILE demo.
 | Version | **0.4 beta** |
 | Identity | `FM-1_808130` from 0.3 on. 0.1 and 0.2 answer `FM-1_971` |
 | On a real FM-1 | 0.4 was installed from the official V15 firmware and checked over USB; the author reported the test list as ok. History: [results](docs/TEST-RESULTS.md) (in Portuguese) |
-| Not confirmed yet | Going back from 0.4 to the official V15; the CPU figures on the device |
+| Not confirmed yet | Going back from 0.4 to the official V15 |
 | On the FM-1 Firmware Hub | [Listed](https://thefirmwarehub.com/firmware/baile/) since 2026-11-24 |
 
 An unofficial firmware, not made or endorsed by M-VAVE. Install it at your own risk.

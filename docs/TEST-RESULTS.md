@@ -26,7 +26,7 @@ tudo certo"**. Não houve relato item por item nem os números de CPU.
 | GRAVE+ (FX, banco PAREDAO) num alto-falante pequeno: o 808 aparece; sem estalo ao apertar e soltar | relato geral do autor (ver abaixo) |
 | DUCK 10 na faixa do baixo (FX, KNOB 4): o baixo recua quando o bumbo bate | relato geral do autor (ver abaixo) |
 | MONO 120 no master (ENV duas vezes, master, PRESETS): o número aparece e o som segue normal | relato geral do autor (ver abaixo) |
-| CPU e MAX em OPÇÕES com a demo tocando e o GRAVE+ segurado (anotar os números) | relato geral do autor; **números não informados** |
+| CPU e MAX em OPÇÕES com a demo tocando e o GRAVE+ segurado (anotar os números) | **CPU de 40 % a 50 %, MAX 62 %** (relato do autor, 2026-12-03) |
 | A demo toca inteira sem travar | relato geral do autor (ver abaixo) |
 
 ## No aparelho (BAILE 0.3)

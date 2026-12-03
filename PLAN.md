@@ -28,8 +28,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 
 ### Agora, nesta ordem
 
-1. Números de CPU e MAX no aparelho (T5).
-2. **0.5**: S4 a S7.
+1. **0.5**: S4 a S7.
 
 ### 0.3: validação e Hub
 
@@ -51,7 +50,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | S2 | DUCK: o bumbo abaixa o baixo, por faixa | salvo no projeto, 0.3 compatível | pronto, aprovado de ouvido; falta o FM-1 |
 | S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pronto, aprovado de ouvido; falta o FM-1 |
 | W1 | Emulador e importador no desenho novo | iguais ao hub no desktop e no celular, PT e EN | pronto; vai ao ar com o merge |
-| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | **lançada** 2026-12-03: tag `v0.4` em `c902de8`, release assinada com os bytes testados (`de29cf1d…`); faltam os números de CPU |
+| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | **lançada** 2026-12-03: tag `v0.4` em `c902de8`, release assinada com os bytes testados (`de29cf1d…`); CPU 40–50 %, MAX 62 % no FM-1 |
 
 Medidas e preço do S1: nas 4 demos +1,0 a +1,5 dB em 120–500 Hz com pico igual; no 808 sozinho +5 a +19 dB em
 200–1000 Hz, **pico +1,0 dB** (9872 de 32767) e **fundamental ~2 dB menor**; +18% do motor no computador enquanto
@@ -95,7 +94,7 @@ igual, pico até +1 dB. Desligado: idêntico byte a byte.
 | T2 | O Pages publica o repositório inteiro (PLAN, rascunhos, fontes): publicar só o site | com T1 |
 | T3 | O emulador do site (o link `play` do Hub) segue o `main` e fica à frente da release: separar ou avisar | aviso feito; separar a decidir |
 | T4 | Testes de interface com Playwright nunca rodaram e esperam textos antigos | antes da 1.0 |
-| T5 | CPU medida no FM-1 (OPÇÕES: CPU e MAX) com GRAVE+, DUCK e 6 faixas | na 0.4 |
+| T5 | CPU medida no FM-1 (OPÇÕES: CPU e MAX) | **feito** na 0.4: CPU 40–50 %, MAX 62 %; o alívio de carga só entra acima de 70 % (dois blocos seguidos) e o corte de bloco em 90 % |
 | T6 | Instalação interrompida e retomada, confirmada no aparelho | antes da 1.0 |
 | T7 | Ícones e faders pálidos no tema CLARO | antes da 1.0 |
 | T8 | 11 valores de 7 letras cortados na linha de baixo | antes da 1.0 |

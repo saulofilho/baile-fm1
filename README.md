@@ -96,7 +96,7 @@ Telas do firmware da 0.4, tiradas no simulador com a demo BAILE.
 | Versão | **0.4 beta** |
 | Identidade | `FM-1_808130` a partir da 0.3. A 0.1 e a 0.2 respondem `FM-1_971` |
 | No FM-1 de verdade | A 0.4 foi instalada a partir do firmware oficial V15 e conferida por USB; o autor relatou o roteiro de testes como ok. Histórico: [resultados](docs/TEST-RESULTS.md) |
-| Ainda não confirmado | Voltar da 0.4 para o V15 oficial; os números de CPU no aparelho |
+| Ainda não confirmado | Voltar da 0.4 para o V15 oficial |
 | No FM-1 Firmware Hub | [Listado](https://thefirmwarehub.com/firmware/baile/) desde 2026-11-24 |
 
 Firmware não oficial, não feito nem endossado pela M-VAVE. Instale por sua conta e risco.
