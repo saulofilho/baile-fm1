@@ -139,6 +139,24 @@ Cada faixa pode **recuar quando o bumbo bate**, e o 808 para de brigar com ele.
 - O valor é salvo no projeto. **Músicas da 0.3 abrem com DUCK 0**, e com 0 o DUCK não muda um sample. A 0.3 também
   abre projetos salvos com DUCK, só não o aplica.
 
+### Grave em mono
+
+<p align="center">
+  <img src="docs/screens/pt/mono.png" width="240" height="240" alt="MIX com o master em MONO 120">
+</p>
+
+Abaixo de um corte, **os dois lados recebem o mesmo grave**, como pedem as caixas de sub de um paredão e o
+alto-falante único de um celular. O que fica acima do corte continua estéreo.
+
+1. **ENV** duas vezes: MIX.
+2. **ALGORITHM** até o master (depois da faixa 6).
+3. **PRESETS**: desligado, 80, 120 ou 160 Hz. O valor aparece embaixo do master.
+
+- Nas 4 demos, com 120 Hz, a diferença entre os lados cai 23 a 49 dB abaixo de 60 Hz e cerca de 25 dB entre 60 e
+  120 Hz. O centro não muda e acima de 500 Hz nada muda.
+- O pico pode subir até 1 dB, porque o efeito trabalha também depois do limitador. Não passa do teto.
+- O valor é salvo no projeto. **Músicas da 0.3 abrem desligadas**, e desligado o som é idêntico byte a byte.
+
 ### Site: emulador e importador no desenho novo
 
 O [emulador](https://saulofilho.github.io/baile-fm1/emulator/) e o
@@ -154,7 +172,7 @@ letreiro, blocos de cor e rodapé.
 
 | Versão | O quê |
 | --- | --- |
-| 0.4 | Falta o grave em mono |
+| 0.4 | Teste no FM-1 e release |
 | 0.5 | Montagem por frase, THROW e DROP ao vivo, modo LIVE de lançar patterns |
 | 0.6 | Voz sintética por formantes |
 | 1.0 | Tudo testado no FM-1 e listado no Hub |
@@ -367,7 +385,7 @@ tests/run_host.sh
 | O quê | Comando, dentro de `source/` |
 | --- | --- |
 | Recursos, formato, kits, interface | `tests/run_features_test.sh`, `tests/run_format_test.sh`, `tests/run_kits_test.sh`, `tests/run_ui_test.sh` |
-| GRAVE+ e DUCK | `tests/run_bass_test.sh`, `tests/run_duck_test.sh` |
+| GRAVE+, DUCK e MONO | `tests/run_bass_test.sh`, `tests/run_duck_test.sh`, `tests/run_mono_test.sh` |
 | Stress | `sh tests/run_stress_test.sh` |
 | Breaks | `python3 tests/breaks_check.py` |
 | Emulador | `web/make_emulator.sh` (clang e lld), depois `node tests/emulator_test.js` |

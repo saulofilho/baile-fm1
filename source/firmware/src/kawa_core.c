@@ -54,7 +54,9 @@ typedef struct {
 /* the groove (M8's): the ticks of each row in turn (6 a straight 16th), in place of the swing when on */
 typedef struct {
     uint8_t tick[16];                           /* 1..12 */
-    uint8_t len, on, pad[2];                    /* len 1..16 */
+    uint8_t len, on;                            /* len 1..16 */
+    uint8_t mono, pad;                          /* mono (BAILE, the master): 0 off, 1..3 the lows mono below 80, 120,
+                                                 * 160 Hz (0.3's padding: 0) */
 } groove_t;
 #define PRJ_MAGIC 0x4A525042u                   /* "BPRJ": BAILE's projects (KAWA's are "KAWA") */
 #define PRJ_VERSION 5u

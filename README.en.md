@@ -139,6 +139,24 @@ Any track can **step back when the kick hits**, so the 808 stops fighting it.
 - The value is saved with the project. **0.3's songs open with DUCK 0**, and at 0 DUCK changes not one sample. 0.3
   also opens projects saved with DUCK, it just does not apply it.
 
+### Mono bass
+
+<p align="center">
+  <img src="docs/screens/en/mono.png" width="240" height="240" alt="MIX with the master on MONO 120">
+</p>
+
+Under a corner **both sides get the same lows**, as a sound system's subs and a phone's single speaker want them.
+What is above the corner stays stereo.
+
+1. **ENV** twice: MIX.
+2. **ALGORITHM** to the master (past track 6).
+3. **PRESETS**: off, 80, 120 or 160 Hz. The value shows under the master.
+
+- On the 4 demos, at 120 Hz, what differs between the sides falls 23 to 49 dB under 60 Hz and about 25 dB between 60
+  and 120 Hz. The centre does not change, and nothing changes over 500 Hz.
+- The peak may rise by up to 1 dB, as the effect also works after the limiter. It never goes past the ceiling.
+- The value is saved with the project. **0.3's songs open with it off**, and off the sound is identical byte for byte.
+
 ### Site: the emulator and the importer in the new design
 
 The [emulator](https://saulofilho.github.io/baile-fm1/emulator/#en) and the
@@ -154,7 +172,7 @@ colour blocks and foot.
 
 | Version | What |
 | --- | --- |
-| 0.4 | Mono bass is still to do |
+| 0.4 | The FM-1 test and the release |
 | 0.5 | Montagem by phrase, THROW and DROP live, a LIVE mode to launch patterns |
 | 0.6 | A synthetic formant voice |
 | 1.0 | Everything tested on the FM-1 and listed on the Hub |
@@ -369,7 +387,7 @@ tests/run_host.sh
 | What | Command, inside `source/` |
 | --- | --- |
 | Features, format, kits, interface | `tests/run_features_test.sh`, `tests/run_format_test.sh`, `tests/run_kits_test.sh`, `tests/run_ui_test.sh` |
-| BASS+ and DUCK | `tests/run_bass_test.sh`, `tests/run_duck_test.sh` |
+| BASS+, DUCK and MONO | `tests/run_bass_test.sh`, `tests/run_duck_test.sh`, `tests/run_mono_test.sh` |
 | Stress | `sh tests/run_stress_test.sh` |
 | Breaks | `python3 tests/breaks_check.py` |
 | Emulator | `web/make_emulator.sh` (clang and lld), then `node tests/emulator_test.js` |

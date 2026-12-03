@@ -479,6 +479,35 @@ static void limiter(int32_t *L, int32_t *R)
     lim_g = g;
 }
 
+/* ---- MONO (BAILE): below a corner the two sides get the same lows, as a club's subs and a phone's one speaker want
+ * them. What differs between L and R (S = L - R) goes through three one-pole high-passes; L + R is not touched.
+ * Faded in and out over 256 frames; off, not one sample changes (tests/mono_test.c). */
+static const int32_t MONO_K[4] = {0, 373, 560, 747};   /* Q15: 80, 120, 160 Hz */
+static int64_t mono_lp[2][3];                   /* the high-passes' lows, Q8: before the limiter, after the knee */
+static int32_t mono_w[2];                       /* each pass's fade: 0 off .. 256 on */
+static uint8_t mono_k;                          /* the corner in force (it stays while fading out) */
+
+/* at: 0 before the limiter (its peaks are caught), 1 after the knee (what the knee made differ again) */
+static void mono_chunk(int32_t *L, int32_t *R, uint32_t at)
+{
+    uint32_t i, j, want = prj.grv.mono <= 3u ? prj.grv.mono : 0u;
+    if (want) mono_k = (uint8_t)want;
+    if (!want && !mono_w[at]) { mono_lp[at][0] = mono_lp[at][1] = mono_lp[at][2] = 0; return; }
+    for (i = 0; i < CHUNK; i++) {
+        int64_t s = (int64_t)L[i] - R[i], m = (int64_t)L[i] + R[i], x = s * 256;
+        for (j = 0; j < 3u; j++) {              /* (the low as it was: the highs come out whole) */
+            int64_t y = x - mono_lp[at][j];
+            mono_lp[at][j] += (y * MONO_K[mono_k]) >> 15;
+            x = y;
+        }
+        if (want) { if (mono_w[at] < 256) mono_w[at]++; }
+        else if (mono_w[at]) mono_w[at]--;
+        s -= (((s * 256 - x) >> 8) * mono_w[at]) >> 8;
+        L[i] = clampi((int32_t)((m + s) >> 1), -32767, 32767);
+        R[i] = clampi((int32_t)((m - s) >> 1), -32767, 32767);
+    }
+}
+
 /* ---- the master for CHUNK frames: L, R in (the tracks and the live bus); E, V: the echo's and the
  * reverb's sends. The echo is 3/16 (a dotted 8th), darker each repeat; then the master's effect */
 static fxs_t mfx_l, mfx_r;
@@ -503,11 +532,13 @@ static void fx_master(int32_t *L, int32_t *R, const int32_t *E, const int32_t *V
         reverb_chunk(V, L, R);
     fx_insert(&mfx_l, prj.mfx[0], prj.mfx[1], prj.mfx[2], prj.mfx[3], L, CHUNK);
     fx_insert(&mfx_r, prj.mfx[0], prj.mfx[1], prj.mfx[2], prj.mfx[3], R, CHUNK);
+    mono_chunk(L, R, 0);
     limiter(L, R);
     for (i = 0; i < CHUNK; i++) {
         L[i] = sat(L[i]);
         R[i] = sat(R[i]);
     }
+    mono_chunk(L, R, 1);                        /* (again: the knee works on each side, and makes them differ a little) */
 }
 
 /* a track's SAT send (FX, SENDS): a soft saturation before its pan and its sends. A cubic knee, x 1.5 to x 9 of gain into

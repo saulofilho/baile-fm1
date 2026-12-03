@@ -19,7 +19,7 @@ fazer) · **a decidir**.
 | Versão | Tema | Itens | Estado |
 | --- | --- | --- | --- |
 | **0.3** | Identidade, português, telas legíveis | H1 a H7 | lançada em 2026-11-21, validação aberta |
-| **0.4** | Grave de paredão | S1, S2, S3, W1 | S1, S2 e W1 prontos; S3 pausado |
+| **0.4** | Grave de paredão | S1, S2, S3, W1 | prontos; falta o FM-1 e a release |
 | **0.5** | Baile ao vivo | S4, S5, S6, S7 | a fazer |
 | **0.6** | Voz | S8 | a fazer, por último |
 | **1.0** | Firmware validado e listado | critérios abaixo | a fazer |
@@ -28,10 +28,9 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 
 ### Agora, nesta ordem
 
-1. Push do `som-808` e merge no `main` (do autor).
-2. **S3**, grave em mono (pausado a pedido, para arrumar o site).
-3. Pacote 0.4 candidato no FM-1, com o roteiro de teste.
-4. **H1 a H4**: o que destrava a listagem no Hub.
+1. Pacote 0.4 candidato no FM-1, com o roteiro de teste (S1, S2, S3 e CPU).
+2. **H1 a H3**: o relato dos testes no aparelho, para fechar a validação.
+3. Release 0.4 (R4).
 
 ### 0.3: validação e Hub
 
@@ -40,8 +39,8 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | H1 | Roteiro de 10 itens no aparelho | cada item relatado em `docs/TEST-RESULTS.md` | do autor |
 | H2 | Instalar a partir do V15 oficial e voltar para ele | os dois sentidos relatados (apaga projetos e samples) | do autor |
 | H3 | Instalar a partir de outro firmware, e outro a partir do BAILE | os dois sentidos relatados | do autor |
-| H4 | Formulário do Hub | Check again verde, texto de teste verdadeiro, caixa de testado marcada só depois de H2 e H3 | do autor |
-| H5 | Licença dos sons `licensed` | o Sven aprova | esperando o Hub |
+| H4 | Formulário do Hub | Check again verde | **listado** em 2026-11-24, versão 0.3, pacote `fd0c26fc…` |
+| H5 | Licença dos sons `licensed` | o Sven aprova | aceita com a listagem |
 | H6 | Pages com um deploy só (hoje dois publicam conteúdos diferentes a cada push) | Settings › Pages › Source: GitHub Actions | do autor |
 | H7 | Estalo do GRAVE+ na 0.3 | sai uma 0.3.1 a partir da tag, ou espera a 0.4 | a decidir |
 
@@ -51,7 +50,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | --- | --- | --- | --- |
 | S1 | GRAVE+ com harmônicos para alto-falante pequeno, sem estalo | 120–500 Hz sobe sem subir o pico do master | pronto, aprovado de ouvido; falta o FM-1 |
 | S2 | DUCK: o bumbo abaixa o baixo, por faixa | salvo no projeto, 0.3 compatível | pronto, aprovado de ouvido; falta o FM-1 |
-| S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pausado |
+| S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pronto; falta ouvir e o FM-1 |
 | W1 | Emulador e importador no desenho novo | iguais ao hub no desktop e no celular, PT e EN | pronto; vai ao ar com o merge |
 | R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | a fazer |
 
@@ -60,6 +59,11 @@ Medidas e preço do S1: nas 4 demos +1,0 a +1,5 dB em 120–500 Hz com pico igua
 ligado. Músicas com GRAVE+ gravado (a demo MANDELAO) mudam de som.
 
 S2: DUCK em ENVIOS (KNOB 4), no byte que era folga (`sound_t.duck`): mesmo formato, idêntico byte a byte com 0.
+
+S3: MONO no master da página MIX (PRESETS: desligado, 80, 120, 160 Hz), no byte que era folga do GROOVE
+(`groove_t.mono`). Três passa-altas só na diferença L−R, antes do limitador e de novo depois da saturação final (que
+recria diferença nos picos). Nas 4 demos a 120 Hz: lado −23 a −49 dB abaixo de 60 Hz, ~−25 dB em 60–120 Hz, centro
+igual, pico até +1 dB. Desligado: idêntico byte a byte.
 
 ### 0.5: baile ao vivo
 
@@ -299,6 +303,9 @@ O que era opcional (vocais por formantes, modo LIVE) virou S8 e S7 no Roteiro.
   45052566204). Não era a disputa entre os dois deploys, como se disse antes: o `deploy-pages` lista os artefatos uma
   vez, logo depois do upload. O workflow agora espera 10 s e tenta de novo se falhar. H6 continua valendo, por outro
   motivo.
+- **2026-12-03:** o BAILE está listado no FM-1 Firmware Hub desde 2026-11-24 (0.3, pacote `fd0c26fc…`); o selo
+  entrou no README (commit do autor). S3 (grave em mono) pronto, sem teste no FM-1. Os relatos H1 a H3 continuam
+  sem registro em `docs/TEST-RESULTS.md`.
 
 ## Mood
 

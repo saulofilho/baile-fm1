@@ -17,6 +17,7 @@ Everything here is for changing BAILE itself (the build and the tests; who wrote
   `docker run --rm -v "$PWD":/repo -w /repo/source debian:bookworm-slim sh -c "apt-get update -qq && apt-get install -y -qq clang lld python3 && sh web/make_emulator.sh"`.
   Its version is the `VERSION` file here (CI reads the same one): set it to X.Y when releasing, to X.Y-DEV after.
   Then `node tests/emulator_test.js`: saving, export and import, the sample magic, the version.
+- `tests/run_mono_test.sh`: MONO measured (the side low and high, the centre untouched, no click, off bit-identical).
 - `tests/run_duck_test.sh`: DUCK measured, and a project saved by 0.3 itself (`tests/fixtures/volt-0.3.baile`).
 - `tests/run_bass_test.sh`: GRAVE+ measured (harmonics over 200 Hz, peak, DC, stereo, no click).
 - After changing `site.css`, `samples.html` or a bar: `python3 tools/gen_site.py` (it stamps `site.css?v=` and makes

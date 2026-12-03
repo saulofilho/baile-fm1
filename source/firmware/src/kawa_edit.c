@@ -1269,6 +1269,7 @@ static void prj_sanitize(void)                  /* a loaded project: nothing out
     }
     prj.grv.on = prj.grv.on ? 1u : 0u;
     prj.grv.len = (uint8_t)clampi(prj.grv.len, 1, 16);
+    if (prj.grv.mono > 3u) prj.grv.mono = 0;
     for (i = 0; i < 16u; i++)
         prj.grv.tick[i] = (uint8_t)clampi(prj.grv.tick[i], 1, 12);
 }

@@ -1316,6 +1316,8 @@ static void draw_mix(void)
         g_rect(x + 9, 164 - h, 18, h, C_GOLD);
         g_icon(x + 10, 172, FXT_ICON[ty], ty ? C_GOLD : C_FAINT, 2);
         g_rect(x + 6, 192, prj.mfx[3] * 24 / 15 + 1, 4, KNOB_COL[3]);
+        if (prj.grv.mono && prj.grv.mono <= 3u)  /* MONO (PRESETS): the corner, under the strip */
+            g_text_c(x + 18, 207, prj.grv.mono == 1u ? "80" : prj.grv.mono == 2u ? "120" : "160", C_GOLD, T_CROP | T_BOLD);
     }
     if (cur_trk == MASTER) {
         const pdesc_t *d = &PDESC[0][P_FXT];
@@ -2056,7 +2058,7 @@ static const help_t HELP[LANG_N][PG_HELP] = {
      {{"PAGINA DE 16", "FAIXA", "PADRAO"}, {"BRANCAS: PASSOS SIM/NAO", "PRETAS: A FAIXA", "OCT-/OCT+: 16, 32, 64 PASS."}},
      {{"PROXIMA PAG.", "FAIXA", "FABRICA / CURSOR"}, {"EDITADO: PRESETS E OCT+", "ARP+PRESETS: O MOTOR", "DESFAZER: SAVE+OCT- VOLTA"}},
      {{"ENV / MIX", "FAIXA", "-"}, {"ENV DE NOVO: O MIX", "TECLAS: OUVIR"}},
-     {{"ENV / MIX", "FAIXA/MASTER", "-"}, {"PRETAS: MUDO  ARP+PRETA: SOLO", "DEPOIS DA 6: O MASTER"}},
+     {{"ENV / MIX", "FAIXA/MASTER", "MONO (MASTER)"}, {"PRETAS: MUDO  ARP+PRETA: SOLO", "DEPOIS DA 6: O MASTER"}},
      {{"-", "FAIXA", "PADRAO"}, {"BRANCA: UMA FERRAMENTA", "SCL: ESCALA, E MAGICA", "SEGURE SAVE: FERRAMENTAS"}},
      {{"-", "FAIXA", "PADRAO"}, {"UMA TECLA: A TONICA", "TRAVA: NOTAS DA ESCALA", "SCL DE NOVO: MAGICA"}},
      {{"GROOVE, OPCOES", "ENTRADA", "SEU PADRAO"}, {"BRANCA: PADRAO  K3: VEZES", "OCT+ POE  OCT- TIRA", "GLO: GROOVE, OPCOES"}},
@@ -2067,7 +2069,7 @@ static const help_t HELP[LANG_N][PG_HELP] = {
      {{"16 STEPS PAGE", "TRACK", "PATTERN"}, {"WHITE KEYS: STEPS ON/OFF", "BLACK KEYS: THE TRACK", "OCT-/OCT+: 16, 32, 64 STEPS"}},
      {{"NEXT PAGE", "TRACK", "FACTORY / CURSOR"}, {"EDITED: PRESETS, THEN OCT+", "ARP+PRESETS: THE ENGINE", "UNDO: SAVE+OCT- BRINGS IT BACK"}},
      {{"ENV / MIX", "TRACK", "-"}, {"ENV AGAIN: THE MIX", "KEYS: LISTEN"}},
-     {{"ENV / MIX", "TRACK / MASTER", "-"}, {"BLACK: MUTE  ARP+BLACK: SOLO", "PAST TRACK 6: MASTER"}},
+     {{"ENV / MIX", "TRACK / MASTER", "MONO (MASTER)"}, {"BLACK: MUTE  ARP+BLACK: SOLO", "PAST TRACK 6: MASTER"}},
      {{"-", "TRACK", "PATTERN"}, {"WHITE KEY: A TOOL", "SCL: SCALE, THEN MAGIC", "SAVE HELD: THE TOOLS"}},
      {{"-", "TRACK", "PATTERN"}, {"A KEY: THE ROOT", "LOCK: NOTES OF THE SCALE", "SCL AGAIN: MAGIC"}},
      {{"GROOVE, OPTIONS", "ENTRY", "ITS PATTERN"}, {"WHITE KEY: PATTERN K3: TIMES", "OCT+ ADD  OCT- DELETE", "GLO: GROOVE, OPTIONS"}},
@@ -2078,7 +2080,7 @@ static const help_t HELP[LANG_N][PG_HELP] = {
      {{"PAGINA DE 16", "PISTA", "PATRON"}, {"BLANCAS: PASOS SI/NO", "NEGRAS: LA PISTA", "OCT-/OCT+: 16, 32, 64 PASOS"}},
      {{"PAG. SIGUIENTE", "PISTA", "FABRICA / CURSOR"}, {"EDITADO: PRESETS Y OCT+", "ARP+PRESETS: EL MOTOR", "DESHACER: SAVE+OCT- LO VUELVE"}},
      {{"ENV / MEZCLA", "PISTA", "-"}, {"ENV OTRA VEZ: LA MEZCLA", "TECLAS: ESCUCHAR"}},
-     {{"ENV / MEZCLA", "PISTA / MASTER", "-"}, {"NEGRAS: MUTE  ARP+NEGRA: SOLO", "TRAS LA 6: EL MASTER"}},
+     {{"ENV / MEZCLA", "PISTA / MASTER", "MONO (MASTER)"}, {"NEGRAS: MUTE  ARP+NEGRA: SOLO", "TRAS LA 6: EL MASTER"}},
      {{"-", "PISTA", "PATRON"}, {"BLANCA: UNA HERRAMIENTA", "SCL: ESCALA, LUEGO MAGIA", "SAVE PULSADO: HERRAMIENTAS"}},
      {{"-", "PISTA", "PATRON"}, {"UNA TECLA: LA TONICA", "FIJA: NOTAS DE LA ESCALA", "SCL OTRA VEZ: MAGIA"}},
      {{"GROOVE, OPCIONES", "ENTRADA", "SU PATRON"}, {"BLANCA: PATRON  K3: VECES", "OCT+ ANADE  OCT- QUITA", "GLO: GROOVE, OPCIONES"}},
@@ -3386,6 +3388,18 @@ static void ui_input(void)
             set_changed();
             met_vol = set.mvol;
             met_trig = 2;
+        } else if (page == PG_MIX && cur_trk == MASTER) {   /* PRESETS on the master: MONO, the lows below 80 / 120 / 160 Hz */
+            static const char *const HZ[4] = {"", " 80 HZ", " 120 HZ", " 160 HZ"};
+            uint32_t mo = (uint32_t)clampi((int32_t)(prj.grv.mono <= 3u ? prj.grv.mono : 0u) + d, 0, 3);
+            char s[24];
+            if (mo != prj.grv.mono) {
+                prj.grv.mono = (uint8_t)mo;
+                touched();
+                s[0] = 0;
+                if (mo) str_cat(str_cat(s, TR("GRAVE MONO", "MONO BASS", "GRAVE MONO")), HZ[mo]);
+                else str_cat(s, TR("GRAVE ESTEREO", "STEREO BASS", "GRAVE ESTEREO"));
+                toast(s);
+            }
         } else if (page != PG_ENV && page != PG_MIX && page != PG_GROOVE && page != PG_PROJ && page != PG_SEND && page != PG_FILT)
             pat_select(d);
     }
