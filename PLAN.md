@@ -41,7 +41,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | H3 | Instalar a partir de outro firmware, e outro a partir do BAILE | os dois sentidos relatados | do autor |
 | H4 | Formulário do Hub | Check again verde | **listado** em 2026-11-24, versão 0.3, pacote `fd0c26fc…` |
 | H5 | Licença dos sons `licensed` | o Sven aprova | aceita com a listagem |
-| H6 | Pages com um deploy só (hoje dois publicam conteúdos diferentes a cada push) | Settings › Pages › Source: GitHub Actions | do autor |
+| H6 | Pages com um deploy só | Settings › Pages › Source: GitHub Actions | **feito**: desde `e1f31fd` (2026-12-03) só o workflow publica |
 | H7 | Estalo do GRAVE+ na 0.3 | sai uma 0.3.1 a partir da tag, ou espera a 0.4 | a decidir |
 
 ### 0.4: grave de paredão
