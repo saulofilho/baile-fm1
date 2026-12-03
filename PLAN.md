@@ -37,7 +37,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | Código | O quê | Pronto quando | Estado |
 | --- | --- | --- | --- |
 | H1 | Roteiro de 10 itens no aparelho | cada item relatado em `docs/TEST-RESULTS.md` | do autor |
-| H2 | Instalar a partir do V15 oficial e voltar para ele | os dois sentidos relatados (apaga projetos e samples) | do autor |
+| H2 | Instalar a partir do V15 oficial e voltar para ele | os dois sentidos relatados (apaga projetos e samples) | instalar a partir do V15: **ok** (0.4, 2026-12-03, conferido por USB); voltar: falta o relato |
 | H3 | Instalar a partir de outro firmware, e outro a partir do BAILE | os dois sentidos relatados | do autor |
 | H4 | Formulário do Hub | Check again verde | **listado** em 2026-11-24, versão 0.3, pacote `fd0c26fc…` |
 | H5 | Licença dos sons `licensed` | o Sven aprova | aceita com a listagem |
@@ -52,7 +52,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | S2 | DUCK: o bumbo abaixa o baixo, por faixa | salvo no projeto, 0.3 compatível | pronto, aprovado de ouvido; falta o FM-1 |
 | S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pronto, aprovado de ouvido; falta o FM-1 |
 | W1 | Emulador e importador no desenho novo | iguais ao hub no desktop e no celular, PT e EN | pronto; vai ao ar com o merge |
-| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | candidato gerado (2026-12-03), esperando o FM-1 |
+| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | candidato instalado no FM-1 a partir do V15 (2026-12-03); falta o roteiro |
 
 Medidas e preço do S1: nas 4 demos +1,0 a +1,5 dB em 120–500 Hz com pico igual; no 808 sozinho +5 a +19 dB em
 200–1000 Hz, **pico +1,0 dB** (9872 de 32767) e **fundamental ~2 dB menor**; +18% do motor no computador enquanto

@@ -10,17 +10,18 @@ O que foi feito num M-VAVE FM-1 real, e o que ainda falta. O que não está marc
 | 2026-11-18 | `FM-1_966` (outro firmware da comunidade, na porta "Felucca") | `install/fm1_install.py install/baile-0.1.fwsc` (macOS, Python 3.13 na `.venv` do projeto, mido + python-rtmidi) | Pacote conferido (18 leituras), modo de atualização, gravação 0–100% (uns 25 minutos), reinício: **"done: the FM-1 runs FM-1_971"**. Depois, `fm1_install.py --info`: `FM-1_971 [running]` |
 | 2026-11-21 | `FM-1_971` (BAILE 0.1) | o mesmo, com `install/baile-0.2.fwsc` | Conferido (18 leituras), gravação 0–100%, reinício: **"done: the FM-1 runs FM-1_971"**; `--info`: `FM-1_971 [running]`. Uma atualização de BAILE para BAILE |
 | 2026-11-21 | `FM-1_971` (BAILE 0.2) | o mesmo, com `baile-0.3.fwsc` (SHA-256 `fd0c26fc…eb966`) | Conferido (18 leituras), gravação 0–100% em cerca de 1 minuto, reinício: **"done: the FM-1 runs FM-1_808130"**; depois, lido por USB: `FM-1_808130 [running]`, versão `0.3` |
+| 2026-12-03 | `FM-1_015` (o firmware **oficial V15**, lido por USB antes da instalação) | `install/fm1_install.py` com o candidato `source/build/baile-0.4.fwsc` (SHA-256 `de29cf1d…2f28f`) | Conferido (22 leituras), gravação 0–100% em cerca de 1 minuto, reinício: **"done: the FM-1 runs FM-1_808130"**; depois, lido por USB: `FM-1_808130 [running]`, versão `0.4`. **Uma instalação a partir do V15** |
 
 ## No aparelho (BAILE 0.4, candidato)
 
 Pacote `source/build/baile-0.4.fwsc`, SHA-256 `de29cf1d2b405d3d5082ae796abd56a5d3e5a37c4a6d327b17f1a96e1712f28f`.
-Nada aqui foi testado no aparelho ainda.
+A instalação foi conferida por USB; o resto espera o relato do autor.
 
 | Roteiro | Resultado |
 | --- | --- |
-| Instalada por cima da 0.3: termina com "done: the FM-1 runs FM-1_808130" | a confirmar |
+| Instalada: termina com "done: the FM-1 runs FM-1_808130" | **ok** (2026-12-03, a partir do V15, conferido por USB) |
 | O boot mostra V0.4 | a confirmar |
-| As músicas da 0.3 continuam lá | a confirmar |
+| As músicas da 0.3 continuam lá | não se aplica: o FM-1 vinha do V15, que não guarda projetos do BAILE |
 | GRAVE+ (FX, banco PAREDAO) num alto-falante pequeno: o 808 aparece; sem estalo ao apertar e soltar | a confirmar |
 | DUCK 10 na faixa do baixo (FX, KNOB 4): o baixo recua quando o bumbo bate | a confirmar |
 | MONO 120 no master (ENV duas vezes, master, PRESETS): o número aparece e o som segue normal | a confirmar |
