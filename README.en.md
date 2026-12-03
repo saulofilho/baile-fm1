@@ -20,14 +20,14 @@ the screen.
 [Sample importer](https://saulofilho.github.io/baile-fm1/samples.en.html) ·
 [Releases](https://github.com/saulofilho/baile-fm1/releases)
 
-**Contents:** [screens](#see-it) · [status](#status) · [next version](#next-version-04) · [features](#features) · [first tamborzão](#a-first-tamborzão) ·
+**Contents:** [screens](#see-it) · [status](#status) · [new in 0.4](#new-in-04) · [features](#features) · [first tamborzão](#a-first-tamborzão) ·
 [buttons](#buttons) · [install](#install) · [samples](#your-samples) · [compatibility](#compatibility) ·
 [rescue](#rescue) · [back to official](#back-to-the-official-firmware) · [build](#build-and-test) ·
 [credits](#credits-and-licence)
 
 ## See it
 
-Screens of the 0.3 firmware, taken in the simulator with the BAILE demo.
+Screens of the 0.4 firmware, taken in the simulator with the BAILE demo.
 
 ### Build the beat
 
@@ -93,18 +93,17 @@ Screens of the 0.3 firmware, taken in the simulator with the BAILE demo.
 
 | | |
 | --- | --- |
-| Version | **0.3 beta** |
+| Version | **0.4 beta** |
 | Identity | `FM-1_808130` from 0.3 on. 0.1 and 0.2 answer `FM-1_971` |
-| On a real FM-1 | 0.1 was installed from another firmware (`FM-1_966`), 0.2 over it, then 0.3 over 0.2. The test list for 0.3 is open: [results](docs/TEST-RESULTS.md) (in Portuguese) |
-| Not confirmed yet | Installing from the official V15 and going back to it |
-| New in 0.3 | A new identity, no French left in the Portuguese interface, whole values on the bottom line (BPM 130), a readable CLARO theme |
+| On a real FM-1 | 0.4 was installed from the official V15 firmware and checked over USB; the author reported the test list as ok. History: [results](docs/TEST-RESULTS.md) (in Portuguese) |
+| Not confirmed yet | Going back from 0.4 to the official V15; the CPU figures on the device |
+| On the FM-1 Firmware Hub | [Listed](https://thefirmwarehub.com/firmware/baile/) since 2026-11-24 |
 
 An unofficial firmware, not made or endorsed by M-VAVE. Install it at your own risk.
 
-## Next version (0.4)
+## New in 0.4
 
-**Not released yet, and not tested on an FM-1:** it is in the source. The installer and the release stay at 0.3. Each
-improvement is listed here as it is made. What comes after is in the [roadmap](PLAN.md#roteiro) (in Portuguese).
+In the installer and the release. What comes after is in the [roadmap](PLAN.md#roteiro) (in Portuguese).
 
 ### A BASS+ you hear on a phone
 
@@ -172,7 +171,6 @@ colour blocks and foot.
 
 | Version | What |
 | --- | --- |
-| 0.4 | The FM-1 test and the release |
 | 0.5 | Montagem by phrase, THROW and DROP live, a LIVE mode to launch patterns |
 | 0.6 | A synthetic formant voice |
 | 1.0 | Everything tested on the FM-1 and listed on the Hub |
@@ -318,7 +316,7 @@ FM-1 in over USB and click the install button.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install mido python-rtmidi
-.venv/bin/python install/fm1_install.py install/baile-0.3.fwsc
+.venv/bin/python install/fm1_install.py install/baile-0.4.fwsc
 ```
 
 The whole package is checked before anything is erased. The write took 1 to 25 minutes in our tests. Do

@@ -20,14 +20,14 @@ tela.
 [Importador de samples](https://saulofilho.github.io/baile-fm1/samples.html) ·
 [Releases](https://github.com/saulofilho/baile-fm1/releases)
 
-**Índice:** [telas](#veja-na-tela) · [estado](#estado) · [próxima versão](#próxima-versão-04) · [o que tem](#o-que-tem) · [primeiro tamborzão](#primeiro-tamborzão) ·
+**Índice:** [telas](#veja-na-tela) · [estado](#estado) · [novo na 0.4](#novo-na-04) · [o que tem](#o-que-tem) · [primeiro tamborzão](#primeiro-tamborzão) ·
 [botões](#botões) · [instalar](#instalar) · [samples](#seus-samples) · [compatibilidade](#compatibilidade) ·
 [resgate](#resgate) · [voltar ao oficial](#voltar-ao-firmware-oficial) · [compilar](#compilar-e-testar) ·
 [créditos](#créditos-e-licença)
 
 ## Veja na tela
 
-Telas do firmware da 0.3, tiradas no simulador com a demo BAILE.
+Telas do firmware da 0.4, tiradas no simulador com a demo BAILE.
 
 ### Montar a batida
 
@@ -93,18 +93,17 @@ Telas do firmware da 0.3, tiradas no simulador com a demo BAILE.
 
 | | |
 | --- | --- |
-| Versão | **0.3 beta** |
+| Versão | **0.4 beta** |
 | Identidade | `FM-1_808130` a partir da 0.3. A 0.1 e a 0.2 respondem `FM-1_971` |
-| No FM-1 de verdade | A 0.1 foi instalada a partir de outro firmware (`FM-1_966`), a 0.2 por cima dela e a 0.3 por cima da 0.2. O roteiro de testes da 0.3 está aberto: [resultados](docs/TEST-RESULTS.md) |
-| Ainda não confirmado | Instalar a partir do V15 oficial e voltar para ele |
-| Mudou na 0.3 | Identidade nova, interface em português sem francês, valores inteiros na linha de baixo (BPM 130), tema CLARO legível |
+| No FM-1 de verdade | A 0.4 foi instalada a partir do firmware oficial V15 e conferida por USB; o autor relatou o roteiro de testes como ok. Histórico: [resultados](docs/TEST-RESULTS.md) |
+| Ainda não confirmado | Voltar da 0.4 para o V15 oficial; os números de CPU no aparelho |
+| No FM-1 Firmware Hub | [Listado](https://thefirmwarehub.com/firmware/baile/) desde 2026-11-24 |
 
 Firmware não oficial, não feito nem endossado pela M-VAVE. Instale por sua conta e risco.
 
-## Próxima versão (0.4)
+## Novo na 0.4
 
-**Ainda não lançada, e não testada no FM-1:** está no código. O instalador e a release continuam na 0.3. Cada
-melhoria entra aqui quando é feita. O que vem depois está no [roteiro](PLAN.md#roteiro).
+No instalador e na release. O que vem depois está no [roteiro](PLAN.md#roteiro).
 
 ### GRAVE+ que se ouve no celular
 
@@ -172,7 +171,6 @@ letreiro, blocos de cor e rodapé.
 
 | Versão | O quê |
 | --- | --- |
-| 0.4 | Teste no FM-1 e release |
 | 0.5 | Montagem por frase, THROW e DROP ao vivo, modo LIVE de lançar patterns |
 | 0.6 | Voz sintética por formantes |
 | 1.0 | Tudo testado no FM-1 e listado no Hub |
@@ -315,7 +313,7 @@ e clique em *Instalar o BAILE*.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install mido python-rtmidi
-.venv/bin/python install/fm1_install.py install/baile-0.3.fwsc
+.venv/bin/python install/fm1_install.py install/baile-0.4.fwsc
 ```
 
 O pacote é conferido inteiro antes de apagar qualquer coisa. A gravação levou de 1 a 25 minutos nos nossos

@@ -19,7 +19,7 @@ fazer) · **a decidir**.
 | Versão | Tema | Itens | Estado |
 | --- | --- | --- | --- |
 | **0.3** | Identidade, português, telas legíveis | H1 a H7 | lançada em 2026-11-21, validação aberta |
-| **0.4** | Grave de paredão | S1, S2, S3, W1 | prontos; falta o FM-1 e a release |
+| **0.4** | Grave de paredão | S1, S2, S3, W1 | release preparada (2026-12-03); falta a tag do autor |
 | **0.5** | Baile ao vivo | S4, S5, S6, S7 | a fazer |
 | **0.6** | Voz | S8 | a fazer, por último |
 | **1.0** | Firmware validado e listado | critérios abaixo | a fazer |
@@ -28,9 +28,9 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 
 ### Agora, nesta ordem
 
-1. Pacote 0.4 candidato no FM-1, com o roteiro de teste (S1, S2, S3 e CPU).
-2. **H1 a H3**: o relato dos testes no aparelho, para fechar a validação.
-3. Release 0.4 (R4).
+1. Tag `v0.4` no commit preparado (do autor), e conferir a release.
+2. Números de CPU e MAX no aparelho (T5).
+3. **0.5**: S4 a S7.
 
 ### 0.3: validação e Hub
 
@@ -52,7 +52,7 @@ A ordem dos itens de som é a do autor. A divisão em versões é proposta e pod
 | S2 | DUCK: o bumbo abaixa o baixo, por faixa | salvo no projeto, 0.3 compatível | pronto, aprovado de ouvido; falta o FM-1 |
 | S3 | Grave em mono | abaixo de ~120 Hz esquerda = direita, agudos abertos, opcional por projeto | pronto, aprovado de ouvido; falta o FM-1 |
 | W1 | Emulador e importador no desenho novo | iguais ao hub no desktop e no celular, PT e EN | pronto; vai ao ar com o merge |
-| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | candidato instalado a partir do V15; roteiro com relato geral "tudo ok" (2026-12-03); faltam os números de CPU |
+| R4 | Release 0.4 | roteiro no FM-1, CPU anotada, áudios do hub e telas do manual refeitos, tag | pacote testado em `install/`, site e manual na 0.4; falta a tag `v0.4` (do autor) e os números de CPU |
 
 Medidas e preço do S1: nas 4 demos +1,0 a +1,5 dB em 120–500 Hz com pico igual; no 808 sozinho +5 a +19 dB em
 200–1000 Hz, **pico +1,0 dB** (9872 de 32767) e **fundamental ~2 dB menor**; +18% do motor no computador enquanto
@@ -309,6 +309,9 @@ O que era opcional (vocais por formantes, modo LIVE) virou S8 e S7 no Roteiro.
 - **2026-12-03, candidato 0.4:** do commit `f59f026`, compilado duas vezes de uma cópia limpa com os mesmos bytes
   (SHA-256 `de29cf1d…2f28f`, `FM-1_808130`, imagem 519048 B de 581564). Fica em `source/build/baile-0.4.fwsc`, fora de
   `install/` até o teste no FM-1. MONO aprovado de ouvido pelo autor.
+- **2026-12-03, release 0.4 preparada:** o pacote testado no FM-1 (`de29cf1d…`, recompilado do `main` com os mesmos
+  bytes) em `install/` e na raiz; a 0.3 foi para `install/older/`. Site, manual, emulador e READMEs na 0.4; áudio da
+  demo MANDELAO refeito (as outras demos saem iguais sample a sample); telas com a versão refeitas.
 
 ## Mood
 
