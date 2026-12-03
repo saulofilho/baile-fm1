@@ -15,18 +15,19 @@ O que foi feito num M-VAVE FM-1 real, e o que ainda falta. O que não está marc
 ## No aparelho (BAILE 0.4, candidato)
 
 Pacote `source/build/baile-0.4.fwsc`, SHA-256 `de29cf1d2b405d3d5082ae796abd56a5d3e5a37c4a6d327b17f1a96e1712f28f`.
-A instalação foi conferida por USB; o resto espera o relato do autor.
+A instalação foi conferida por USB. Sobre o resto do roteiro, o autor relatou numa frase só, em 2026-12-03: **"tudo ok, deu
+tudo certo"**. Não houve relato item por item nem os números de CPU.
 
 | Roteiro | Resultado |
 | --- | --- |
 | Instalada: termina com "done: the FM-1 runs FM-1_808130" | **ok** (2026-12-03, a partir do V15, conferido por USB) |
-| O boot mostra V0.4 | a confirmar |
+| O boot mostra V0.4 | relato geral do autor (ver abaixo) |
 | As músicas da 0.3 continuam lá | não se aplica: o FM-1 vinha do V15, que não guarda projetos do BAILE |
-| GRAVE+ (FX, banco PAREDAO) num alto-falante pequeno: o 808 aparece; sem estalo ao apertar e soltar | a confirmar |
-| DUCK 10 na faixa do baixo (FX, KNOB 4): o baixo recua quando o bumbo bate | a confirmar |
-| MONO 120 no master (ENV duas vezes, master, PRESETS): o número aparece e o som segue normal | a confirmar |
-| CPU e MAX em OPÇÕES com a demo tocando e o GRAVE+ segurado (anotar os números) | a confirmar |
-| A demo toca inteira sem travar | a confirmar |
+| GRAVE+ (FX, banco PAREDAO) num alto-falante pequeno: o 808 aparece; sem estalo ao apertar e soltar | relato geral do autor (ver abaixo) |
+| DUCK 10 na faixa do baixo (FX, KNOB 4): o baixo recua quando o bumbo bate | relato geral do autor (ver abaixo) |
+| MONO 120 no master (ENV duas vezes, master, PRESETS): o número aparece e o som segue normal | relato geral do autor (ver abaixo) |
+| CPU e MAX em OPÇÕES com a demo tocando e o GRAVE+ segurado (anotar os números) | relato geral do autor; **números não informados** |
+| A demo toca inteira sem travar | relato geral do autor (ver abaixo) |
 
 ## No aparelho (BAILE 0.3)
 
